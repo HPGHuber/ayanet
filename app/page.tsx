@@ -1,55 +1,27 @@
-const partners = [
-  {name:"European Commission · DIGITAL",type:"Public funding",region:"European Union",fit:96,stage:"Researching",note:"Digital identity, interoperability and public digital infrastructure"},
-  {name:"Sovereign Tech Agency",type:"Open-source funder",region:"Germany",fit:94,stage:"Qualified",note:"Critical open-source components and digital sovereignty"},
-  {name:"NLnet Foundation",type:"Open internet funder",region:"Netherlands / Global",fit:92,stage:"Researching",note:"Open protocols, privacy and internet infrastructure"},
-  {name:"Giesecke+Devrient",type:"Technology partner",region:"Germany / Global",fit:89,stage:"Identified",note:"Identity, secure credentials and payment technology"},
-  {name:"Luminate",type:"Impact funder",region:"Global",fit:85,stage:"Identified",note:"Digital rights, civic participation and democracy"}
+"use client";
+import {useMemo,useState} from "react";
+const ventures=[
+["TechNovator ULTRA","Energy","Technology","Exploration","Wireless energy transfer concepts for connected devices, mobility and infrastructure.",["Energy","Deep tech","Hardware"]],
+["TADUS CORTEX","Agriculture","Technology","Concept","A modular digital control and intelligence layer for electric agricultural machinery.",["AgTech","Mobility","Industrial"]],
+["HEAVEN.ONE","Computing","Technology","Concept","Modular, privacy-conscious computing for local AI, gaming and personal infrastructure.",["Open source","AI","Hardware"]],
+["AYA × NECO","Economy","Impact","Research","A common-good economic layer exploring regenerative value creation and basic-income models.",["Impact","Economy","Commons"]],
+["FutureMultiverse","Experience","Platform","Concept","Immersive, walkable digital places for exhibitions, culture, events and communities.",["Spatial computing","Culture","Community"]],
+["AYA.WORLD","Identity","Platform","Architecture","User-controlled digital identity and verifiable credentials with selective disclosure.",["Identity","Privacy","Interoperability"]],
+["WODA:ONCE","Infrastructure","Infrastructure","Architecture","Open interoperability infrastructure for identity, data exchange, governance and services.",["Open source","Protocols","Civic tech"]],
+["AYA OCEAN","Nature","Impact","Exploration","Transparent collaboration and financing concepts for measurable ocean restoration.",["Ocean","Climate","Regeneration"]],
+["NECO","Finance","Impact","Research","A proposed common-good currency and economic participation framework for a regenerative economy.",["Finance","Impact","Commons"]]
 ];
-const tasks = [
-  ["Verify current NGI open-call eligibility","Funding research","High"],
-  ["Prepare EUDI interoperability concept note","Institutional partnership","High"],
-  ["Map G+D digital identity partnership entry points","Technology partner","Medium"],
-  ["Draft AYA founding consortium one-pager","Core materials","High"]
-];
-const pipeline = [{name:"Identified",count:18},{name:"Researching",count:12},{name:"Qualified",count:7},{name:"Brief ready",count:4},{name:"Review required",count:3},{name:"In conversation",count:0}];
+const categories=["All","Technology","Platform","Infrastructure","Impact"];
 export default function Home(){
-  return <div className="shell">
-    <aside className="sidebar">
-      <div className="brand">AYA UNION<small>PARTNER ENGINE</small></div>
-      <nav className="nav">
-        <a className="active" href="#">◫ &nbsp; Overview</a><a href="#partners">◎ &nbsp; Partner CRM</a><a href="#opportunities">◇ &nbsp; Funding opportunities</a><a href="#review">✉ &nbsp; Review queue</a><a href="#tasks">✓ &nbsp; Tasks & follow-ups</a><a href="#governance">⚙ &nbsp; Governance</a>
-      </nav>
-      <div className="sidebarNote"><b>OPERATING MODE</b><br/>Copilot · Global discovery<br/>Human review required<br/><br/><b>SAFETY GATE</b><br/>No external messages are sent from this dashboard. Every contact requires explicit human approval.</div>
-    </aside>
-    <main className="main">
-      <div className="top"><div><div className="eyebrow">Global partnership intelligence</div><h1 className="h1">Good evening. Let's build the network.</h1><div className="sub">Your command center for funding, technology and founding partners.</div></div><span className="pill">● Copilot active · outbound locked</span></div>
-      <div className="notice"><b>Demo workspace:</b> the organizations below are illustrative research targets, not verified leads, confirmed contacts, funding eligibility or partner commitments. Verify each claim and source before outreach.</div>
-      <section className="cards">
-        <div className="card"><div className="metric">44</div><div className="label">Demo CRM records</div></div>
-        <div className="card"><div className="metric">7</div><div className="label">Qualified targets</div></div>
-        <div className="card"><div className="metric">3</div><div className="label">Drafts awaiting review</div></div>
-        <div className="card"><div className="metric">0</div><div className="label">Confirmed commitments</div></div>
-      </section>
-      <div className="grid2">
-        <section id="partners">
-          <div className="sectionHead"><h2>Priority partner targets</h2><span className="muted" style={{fontSize:11}}>Illustrative shortlist</span></div>
-          <div className="panel tableWrap"><table className="table"><thead><tr><th>Organization</th><th>Type / region</th><th>Fit</th><th>Stage</th></tr></thead><tbody>{partners.map(p=><tr key={p.name}><td><div className="org">{p.name}</div><div className="muted" style={{marginTop:4}}>{p.note}</div></td><td>{p.type}<br/><span className="muted">{p.region}</span></td><td className="score">{p.fit}</td><td><span className="stage">{p.stage}</span></td></tr>)}</tbody></table></div>
-        </section>
-        <section id="tasks">
-          <div className="sectionHead"><h2>Next best actions</h2></div>
-          <div className="panel list">{tasks.map(([title,kind,priority])=><div className="listItem" key={title}><div><b>{title}</b><span className="muted">{kind}</span></div><span className="stage">{priority}</span></div>)}</div>
-        </section>
-      </div>
-      <section id="opportunities">
-        <div className="sectionHead"><h2>Partner pipeline</h2><span className="muted" style={{fontSize:11}}>Sample planning data · not live CRM metrics</span></div>
-        <div className="panel list">{pipeline.map(p=><div key={p.name}><div className="listItem"><b>{p.name}</b><span className="muted">{p.count}</span></div><div className="bar"><span style={{width:(p.count/18*100)+"%"}}/></div></div>)}</div>
-      </section>
-      <section id="review">
-        <div className="sectionHead"><h2>Human review queue</h2><span className="pill">Outbound disabled</span></div>
-        <div className="panel"><div className="org">No live outbound drafts yet</div><p className="sub">The review queue will hold generated emails, funding applications and partnership proposals. Each item must show its recipient, source evidence, claims to verify and approval history before it can be released.</p><button className="btn" disabled>Review and approve · not configured</button></div>
-      </section>
-      <section id="governance"><div className="sectionHead"><h2>Operating principles</h2></div><div className="panel sub">Human approval before every external contact · source-backed research · no fabricated endorsements · no sale of personal data · least-privilege integrations · audit trail for approvals and decisions.</div></section>
-      <div className="footer">AYA UNION · PARTNER ENGINE · FOUNDATION BUILD 0.1.0 · GLOBAL / COPILOT / HUMAN REVIEW</div>
-    </main>
-  </div>
+const [category,setCategory]=useState("All"),[query,setQuery]=useState("");
+const shown=useMemo(()=>ventures.filter(v=>(category==="All"||v[2]===category)&&v.join(" ").toLowerCase().includes(query.toLowerCase())),[category,query]);
+return <main className="world">
+<header className="worldNav"><a className="wordmark" href="#"><span className="mark">A</span><span>AYA<small>WORLD OF VENTURES</small></span></a><nav><a href="#ecosystem">Ecosystem</a><a href="#directory">Ventures</a><a href="#network">Network</a><a href="#principles">Principles</a></nav><a className="navCta" href="#join">Enter the ecosystem ↗</a></header>
+<section className="hero"><div className="heroGlow"/><div className="heroCopy"><div className="kicker"><i/> A GLOBAL VENTURE ECOSYSTEM</div><h1>Ideas become<br/><em>worlds.</em> Worlds<br/>move us forward.</h1><p className="heroText">A shared place for founders, innovators, investors and institutions to discover each other, build together and turn ambitious ideas into meaningful progress.</p><div className="heroActions"><a className="primaryBtn" href="#directory">Explore the ventures ↗</a><a className="textBtn" href="#ecosystem">How AYA works ↓</a></div><div className="heroMeta">OPEN BY DESIGN　·　GLOBAL BY NATURE　·　HUMAN AT THE CENTER</div></div><div className="orbital"><div className="orbit orbitOne"/><div className="orbit orbitTwo"/><div className="orbit orbitThree"/><div className="planet"><span>AYA</span><small>CONNECTED<br/>POSSIBILITIES</small></div><div className="sat satA">✳<small>IDEAS</small></div><div className="sat satB">◇<small>CAPITAL</small></div><div className="sat satC">◎<small>PEOPLE</small></div><div className="sat satD">↗<small>IMPACT</small></div></div><div className="heroBottom"><span>ONE ECOSYSTEM. MANY INDEPENDENT WORLDS.</span><span>SCROLL TO EXPLORE ↓</span></div></section>
+<section className="manifesto" id="ecosystem"><div className="sectionLabel">01 / THE IDEA</div><div className="manifestoGrid"><h2>Not another platform.<br/><em>A better way to build.</em></h2><div><p>Innovation is everywhere. The connections that help it grow are not. AYA brings the missing pieces closer: knowledge, people, capital, infrastructure and opportunity.</p><p>Every venture keeps its own identity and independence. AYA makes collaboration easier through shared discovery, trusted connections and reusable foundations.</p></div></div><div className="pillarGrid">{[["01","Discover","Find ventures, technologies, founders, research and opportunities."],["02","Connect","Build trusted relationships between founders, investors and institutions."],["03","Build","Turn ideas into teams, pilots, products and milestones."],["04","Fund","Match projects with grants, capital, partners and resources."],["05","Learn","Share knowledge, evidence and reusable open-source components."],["06","Impact","Track outcomes for people, prosperity and the living planet."]].map(x=><article className="pillar" key={x[0]}><div className="pillarTop"><span>{x[0]}</span><b>✳</b></div><h3>{x[1]}</h3><p>{x[2]}</p></article>)}</div></section>
+<section className="directory" id="directory"><div className="sectionLabel">02 / THE VENTURE UNIVERSE</div><div className="directoryHead"><div><h2>Many missions.<br/><em>One connected future.</em></h2><p>Explore the first ventures and building blocks in the AYA ecosystem.</p></div><div className="directoryCount"><strong>09</strong><span>FOUNDING<br/>CONCEPTS</span></div></div><div className="filters"><div className="filterTabs">{categories.map(c=><button key={c} onClick={()=>setCategory(c)} className={category===c?"selected":""}>{c}</button>)}</div><label className="searchBox">⌕ <input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search ventures, fields, technologies…"/></label></div><div className="ventureGrid">{shown.map((v)=><article className="ventureCard" key={v[0]}><div className="ventureCardTop"><span className="ventureNo">{String(ventures.indexOf(v)+1).padStart(2,"0")}</span><span className="kind">{v[2]}</span></div><div className="ventureGlyph">✳</div><div className="ventureArea">{v[1]} · {v[3]}</div><h3>{v[0]}</h3><p>{v[4]}</p><div className="tagRow">{v[5].map(t=><span key={t}>{t}</span>)}</div><a href="#join" className="cardLink">Discover venture ↗</a></article>)}</div>{shown.length===0&&<div className="emptyState">No ventures match this search.</div>}<div className="directoryFoot"><span>Showing {shown.length} of 9 ecosystem concepts</span><span>Early ecosystem map · maturity labels are indicative</span></div></section>
+<section className="network" id="network"><div className="sectionLabel">03 / THE NETWORK</div><div className="networkGrid"><div><h2>Good things happen<br/>when the <em>right worlds meet.</em></h2><p>AYA is designed for the people and organizations who make ventures possible — not just the ventures themselves.</p><a className="primaryBtn" href="#join">Find your place in AYA ↗</a></div><div className="networkList">{[["FOUNDERS & BUILDERS","Turn ideas into ventures."],["INVESTORS & FUNDERS","Back meaningful progress."],["UNIVERSITIES & RESEARCH","Move knowledge into practice."],["COMPANIES & TECHNOLOGY","Build useful partnerships."],["CITIES & INSTITUTIONS","Create real-world solutions."],["COMMUNITIES & CIVIL SOCIETY","Shape outcomes together."]].map((x,i)=><div className="networkRow" key={x[0]}><span>0{i+1}</span><div><b>{x[0]}</b><small>{x[1]}</small></div><span className="arrow">↗</span></div>)}</div></div></section>
+<section className="principles" id="principles"><div className="sectionLabel">04 / THE AYA PRINCIPLES</div><div className="principleGrid"><h2>Connected.<br/><em>Never controlled.</em></h2><div className="principleItems"><p><b>Independence first.</b> Every venture retains its own identity, leadership and ownership.</p><p><b>Interoperability by default.</b> Open interfaces connect tools and organizations.</p><p><b>Trust through evidence.</b> Claims and opportunities show sources and verification status.</p><p><b>Privacy by design.</b> Personal data stays under meaningful user control.</p><p><b>Impact that can be measured.</b> Progress is judged by outcomes, not vanity metrics.</p></div></div></section>
+<section className="join" id="join"><div className="joinOrb">A</div><div className="sectionLabel">05 / YOUR NEXT MOVE</div><h2>The future is not<br/>a spectator sport.</h2><p>Bring a venture, a skill, a question or a bold idea. The ecosystem grows when more people can contribute.</p><div className="joinActions"><a className="primaryBtn" href="mailto:hello@aya.interiorsphere.com?subject=Join%20AYA%20World">Introduce yourself ↗</a><a className="textBtn" href="https://aya.interiorsphere.com/#futuremultiverse">Explore FutureMultiverse ↗</a></div><small className="joinNote">FOUNDATION RELEASE · OPEN FOR COLLABORATION</small></section>
+<footer className="worldFooter"><a className="wordmark" href="#"><span className="mark">A</span><span>AYA<small>WORLD OF VENTURES</small></span></a><span>CONNECTING. TOGETHER.</span><span>© AYA · BUILT FOR THE LONG TERM</span></footer></main>
 }
