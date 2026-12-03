@@ -1,6 +1,6 @@
 "use client";
 import {useMemo,useState} from "react";
-const ventures=[
+const ventures: [string,string,string,string,string,string[]][]=[
 ["TechNovator ULTRA","Energy","Technology","Exploration","Wireless energy transfer concepts for connected devices, mobility and infrastructure.",["Energy","Deep tech","Hardware"]],
 ["TADUS CORTEX","Agriculture","Technology","Concept","A modular digital control and intelligence layer for electric agricultural machinery.",["AgTech","Mobility","Industrial"]],
 ["HEAVEN.ONE","Computing","Technology","Concept","Modular, privacy-conscious computing for local AI, gaming and personal infrastructure.",["Open source","AI","Hardware"]],
