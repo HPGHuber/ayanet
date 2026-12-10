@@ -14,7 +14,7 @@ async function sessionToken(secret: string, password: string) {
 
 export async function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname;
-  if (path === "/login" || path.startsWith("/api/auth/login") || path.startsWith("/_next/") || path === "/icon.svg") {
+  if (path === "/login" || path.startsWith("/api/auth/login") || path.startsWith("/_next/") || path === "/icon.svg" || path === "/manifest.webmanifest" || path === "/favicon.ico") {
     return NextResponse.next();
   }
 
