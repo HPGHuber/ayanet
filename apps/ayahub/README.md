@@ -4,7 +4,7 @@
 
 ## Product decisions
 - Access: private founder workspace.
-- License: AGPL-3.0-or-later (open source).
+- License: AGPL-3.0-only (open source).
 - Domain target: https://hub.aya.world
 - Deployment: Vercel.
 - Source: this application lives in `apps/ayahub` inside the `HPGHuber/ayanet` monorepo. The existing Partner Engine at the repository root remains separate.
@@ -49,4 +49,4 @@ Configure the Vercel project root directory as `apps/ayahub`, framework Next.js,
 4. Knowledge: project-scoped retrieval and persistent memory with explicit source provenance.
 
 ## License
-AGPL-3.0-or-later. See https://www.gnu.org/licenses/agpl-3.0.html for the complete license text.
+AGPL-3.0-only. See https://www.gnu.org/licenses/agpl-3.0.html for the complete license text.
